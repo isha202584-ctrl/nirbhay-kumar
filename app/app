@@ -1,0 +1,21 @@
+package com.example.voiceai
+
+class VoiceAuthManager {
+
+    private var isVoiceEnrolled = false
+
+    fun enrollOwnerVoice(audioSamples: ShortArray) {
+        // Yahan aapki aawaz ka voiceprint save hoga
+        isVoiceEnrolled = true
+    }
+
+    fun verifySpeaker(audioFrame: ShortArray): Boolean {
+        if (!isVoiceEnrolled) {
+            return true
+        }
+        // Placeholder score: Real speaker verification ke liye
+        // Picovoice Eagle ya TFLite model yahan judega
+        val similarityScore = 0.85f
+        return similarityScore > 0.75f
+    }
+}
